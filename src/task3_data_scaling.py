@@ -3,47 +3,23 @@ from sklearn.preprocessing import MinMaxScaler, StandardScaler, RobustScaler
 
 
 def apply_min_max_scaling(df, columns):
-    """
-    Apply Min-Max Scaling to the specified columns and add the scaled values as new columns.
-
-    Parameters:
-    df (pd.DataFrame): DataFrame containing the data to be scaled.
-    columns (list of str): List of column names to scale.
-
-    Returns:
-    pd.DataFrame: DataFrame with new columns for Min-Max Scaled values.
-    """
-
+    df_min_max_scaled = df.copy()
+    scaler = MinMaxScaler()
+    df_min_max_scaled[columns] = scaler.fit_transform(df[columns])
     return df_min_max_scaled
 
 
 def apply_standard_scaling(df, columns):
-    """
-    Apply Z-Score Normalization (Standard Scaling) to the specified columns and add the scaled values as new columns.
-
-    Parameters:
-    df (pd.DataFrame): DataFrame containing the data to be scaled.
-    columns (list of str): List of column names to scale.
-
-    Returns:
-    pd.DataFrame: DataFrame with new columns for Standard Scaled values.
-    """
-
+    df_standard_scaled = df.copy()
+    scaler = StandardScaler()
+    df_standard_scaled[columns] = scaler.fit_transform(df[columns])
     return df_standard_scaled
 
 
 def apply_robust_scaling(df, columns):
-    """
-    Apply Robust Scaling to the specified columns and add the scaled values as new columns.
-
-    Parameters:
-    df (pd.DataFrame): DataFrame containing the data to be scaled.
-    columns (list of str): List of column names to scale.
-
-    Returns:
-    pd.DataFrame: DataFrame with new columns for Robust Scaled values.
-    """
-
+    df_robust_scaled = df.copy()
+    scaler = RobustScaler()
+    df_robust_scaled[columns] = scaler.fit_transform(df[columns])
     return df_robust_scaled
 
 

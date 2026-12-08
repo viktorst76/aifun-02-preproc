@@ -2,16 +2,9 @@ import pandas as pd
 
 
 def impute_missing_values(df):
-    """
-    Impute missing values in the dataset using mean, median, and mode.
-
-    Parameters:
-    df (pd.DataFrame): DataFrame with missing values.
-
-    Returns:
-    pd.DataFrame: DataFrame with missing values imputed.
-    """
-    
+    df['A'] = df['A'].fillna(df['A'].mean())
+    df['B'] = df['B'].fillna(df['B'].median())
+    df['C'] = df['C'].fillna(df['C'].mode()[0])
     return df
 
 

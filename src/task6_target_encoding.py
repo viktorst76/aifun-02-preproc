@@ -2,19 +2,10 @@ import pandas as pd
 
 
 def target_encode_smoothing(df, column, target, k):
-    """
-    Perform target encoding on a categorical column with smoothing.
-
-    Parameters:
-    df (pd.DataFrame): DataFrame containing the categorical column and target variable.
-    column (str): Name of the categorical column to encode.
-    target (str): Name of the target variable.
-    k (float): Smoothing parameter to control the impact of small sample sizes.
-
-    Returns:
-    pd.DataFrame: DataFrame with an additional encoded column.
-    """
-    
+    global_mean = df[target].mean()
+    stats = df.groupby(column)[target].agg(['count', 'mean'])
+    smooth = (stats['count'] * stats['mean'] + k * global_mean) / (stats['count'] + k)
+    df[f'{column}_encoded'] = df[column].map(smooth)
     return df
 
 

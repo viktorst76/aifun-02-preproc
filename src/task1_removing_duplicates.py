@@ -2,31 +2,12 @@ import pandas as pd
 
 
 def remove_duplicates(df):
-    """
-    Remove duplicate rows from the dataset.
-
-    Parameters:
-    df (pd.DataFrame): DataFrame with potential duplicate rows.
-
-    Returns:
-    pd.DataFrame: DataFrame with duplicates removed.
-    """
-    return None
+    return df.drop_duplicates()
 
 
 def drop_missing_data(df, threshold=0.5):
-    """
-    Drop rows where more than a certain percentage of columns have missing values.
-
-    Parameters:
-    df (pd.DataFrame): DataFrame with potential missing values.
-    threshold (float): The fraction of columns that must be present (non-missing) for a row to be kept.
-
-    Returns:
-    pd.DataFrame: DataFrame with rows with too many missing values dropped.
-    """
-    
-    return None
+    min_non_missing =int(df.shape[1] * threshold)
+    return df.dropna(thresh=min_non_missing)
 
 
 # Example data
