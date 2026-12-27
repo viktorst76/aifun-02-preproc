@@ -1,3 +1,5 @@
+from math import ceil
+
 import pandas as pd
 
 
@@ -6,7 +8,7 @@ def remove_duplicates(df):
 
 
 def drop_missing_data(df, threshold=0.5):
-    min_non_missing =int(df.shape[1] * threshold)
+    min_non_missing = ceil(df.shape[1] * threshold)
     return df.dropna(thresh=min_non_missing)
 
 

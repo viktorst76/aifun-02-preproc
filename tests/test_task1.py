@@ -27,4 +27,10 @@ def test_drop_missing_data():
 
     df_cleaned = drop_missing_data(df, threshold=0.5)
 
-    assert df_cleaned.shape[0] == 3, "Rows with too many missing values were not dropped correctly."
+    pd.testing.assert_frame_equal(df_cleaned, df.iloc[:2])
+
+
+def test_half_threshold():
+    df = pd.DataFrame([[1, None, None], [1, 2, None]])
+    assert drop_missing_data(df).index.tolist() == [1]
+    assert drop_missing_data(df.iloc[:, :2]).index.tolist() == [0, 1]

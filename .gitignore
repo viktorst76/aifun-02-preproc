@@ -1,2 +1,18 @@
-# created by virtualenv automatically
-venv/Lib
+# Virtual environments
+venv/
+.venv/
+.venv-*/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Pytest cachegit rm -r --cached src/__pycache__/
+.pytest_cache/
+
+# Environment variables
+.env
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/

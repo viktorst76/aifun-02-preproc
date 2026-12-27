@@ -30,3 +30,9 @@ def test_bmi_categorization():
     expected_categories = ['Normal weight', 'Overweight', 'Normal weight']
     assert df[
                'BMI_category'].tolist() == expected_categories, "BMI categorization did not match the expected categories."
+
+
+def test_missing_bmi_stays_missing():
+    result = categorize_bmi(pd.DataFrame({'BMI': [None, 18.5, 25, 30]}))
+    assert pd.isna(result.loc[0, 'BMI_category'])
+    assert result['BMI_category'].iloc[1:].tolist() == ['Normal weight', 'Overweight', 'Obese']

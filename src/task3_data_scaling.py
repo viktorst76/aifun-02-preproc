@@ -5,21 +5,24 @@ from sklearn.preprocessing import MinMaxScaler, StandardScaler, RobustScaler
 def apply_min_max_scaling(df, columns):
     df_min_max_scaled = df.copy()
     scaler = MinMaxScaler()
-    df_min_max_scaled[columns] = scaler.fit_transform(df[columns])
+    scaled_columns = [f"{column}_min_max" for column in columns]
+    df_min_max_scaled[scaled_columns] = scaler.fit_transform(df[columns])
     return df_min_max_scaled
 
 
 def apply_standard_scaling(df, columns):
     df_standard_scaled = df.copy()
     scaler = StandardScaler()
-    df_standard_scaled[columns] = scaler.fit_transform(df[columns])
+    scaled_columns = [f"{column}_standard" for column in columns]
+    df_standard_scaled[scaled_columns] = scaler.fit_transform(df[columns])
     return df_standard_scaled
 
 
 def apply_robust_scaling(df, columns):
     df_robust_scaled = df.copy()
     scaler = RobustScaler()
-    df_robust_scaled[columns] = scaler.fit_transform(df[columns])
+    scaled_columns = [f"{column}_robust" for column in columns]
+    df_robust_scaled[scaled_columns] = scaler.fit_transform(df[columns])
     return df_robust_scaled
 
 
